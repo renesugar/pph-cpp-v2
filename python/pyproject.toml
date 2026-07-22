@@ -1,0 +1,36 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "nanobind>=2.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pph"
+version = "0.3.0"
+description = "Practical Perfect Hashing module (minimal order-preserving perfect hash functions)"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = { text = "Apache-2.0" }
+authors = [{ name = "Rene Sugar", email = "rene.sugar@gmail.com" }]
+requires-python = ">=3.8"
+keywords = ["perfect-hash", "hashing", "minimal-perfect-hash"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: C++",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/renesugar/pph-cpp"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/python"]
+
+[tool.scikit-build]
+# The extension is built by CMakeLists.txt in this directory; the C++
+# library sources live one level up in the repository.
+minimum-version = "build-system.requires"
+build-dir = "build/{wheel_tag}"
+wheel.py-api = ""
